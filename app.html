@@ -164,6 +164,7 @@ small.pdt{display:block;margin:0 2px 6px;font-size:12.5px;font-weight:700;color:
 .gtg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;padding:10px 6px;border-radius:20px;border:0;background:linear-gradient(160deg,#fff 0%,#fff 45%,color-mix(in srgb,var(--c) 14%,#fff) 100%);box-shadow:0 4px 14px rgba(76,29,149,.10),inset 0 0 0 1.5px color-mix(in srgb,var(--c) 30%,#fff);cursor:pointer}.gt:active{transform:scale(.97)}.gi{font-size:32px;line-height:1;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,#fff)}.gl2{font-size:12.5px;font-weight:800;color:var(--c);text-align:center;line-height:1.25}
 .gbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:-4px -4px 10px;padding:8px 6px;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #ede9fe}.gback{flex:none;border:0;border-radius:14px;padding:8px 14px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#6d28d9,#db2777);min-height:40px}.gbar b{font-size:16px;color:#3b0764;line-height:1.3}
 .gsec>h2:first-of-type,.gsec>h3:first-of-type{display:none}
+.adw{position:relative;margin:10px 18px 2px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(76,29,149,.14);border:1px solid #ede9fe}.adw .adimg{display:block}.adw img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;background:#f5f3ff}.adtag{position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px}.adnm{padding:7px 12px;font-weight:800;font-size:14px;color:#3b0764}.adnm span{font-weight:600;font-size:12px;color:#16a34a}.addots{position:absolute;bottom:40px;right:10px;display:flex;gap:4px}.addots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6)}.addots i.on{background:#fff}
 .lgb{border-radius:14px;padding:10px 12px;margin-bottom:6px;border:1px solid #e9e4ff;border-left:5px solid #16a34a;background:#f0fdf4}.lgb.b{border-left-color:#dc2626;background:#fef2f2}.lgb>b{display:block;font-size:15px;color:#14532d}.lgb.b>b{color:#991b1b}.lgb p{margin:4px 0 0;font-size:13.5px;line-height:1.5}
 .lgr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:6px;padding:8px 10px;border-radius:12px;border:1px solid #ece7fb;border-left:4px solid #16a34a;background:#fff;font:inherit;cursor:pointer}.lgr.b{border-left-color:#dc2626}.pc.lgc span.lgi{display:block!important;font-size:22px!important;width:30px;text-align:center;flex:none}.pc.lgc span.lgt{display:flex!important;flex-direction:column;flex:1;min-width:0;white-space:normal!important}.lgt b{font-size:13.5px;color:#1e1b4b;line-height:1.3}.lgt small{font-size:12px;color:#6b6790;line-height:1.35}.pc.lgc span.lgk{display:grid!important;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;color:#fff!important;background:#16a34a;font-weight:900;font-size:13px!important}.lgr.b .lgk{background:#dc2626!important}
 .pnc2{background:#ecfdf5;border:1px solid #a7f3d0;border-left:5px solid #059669;border-radius:14px;padding:10px 12px;margin-bottom:6px}.pnc2>span{display:block;font-weight:800;color:#065f46}.pnc2>b,.pc.pnc>b{display:block;margin:6px 0;font-size:15px}.pnc2 b.g,.pc.pnc b.g{color:#15803d!important}.pnc2 b.b,.pc.pnc b.b{color:#b91c1c!important}.pnc2 p,.pc.pnc p{margin:4px 0 0;font-size:13.5px;line-height:1.5;white-space:normal}.pnme{padding:6px 8px;border-radius:10px;font-weight:700}.pnme.g{background:#dcfce7;color:#166534}.pnme.b{background:#fee2e2;color:#991b1b}
@@ -213,7 +214,7 @@ small.pdt{display:block;margin:0 2px 6px;font-size:12.5px;font-weight:700;color:
     <div class="avd hide" id="dAvoid"></div>
     <div class="tmr hide" id="dTmr"></div>
     <div class="nowb hide" id="dNow"></div>
-    <div class="ico-g" id="dIco"></div><div id="dIcoP"></div>
+    <div class="adw hide" id="dAdv"></div><div class="ico-g" id="dIco"></div><div id="dIcoP"></div>
     <div class="pw" id="dPw"></div>
     <div class="fest" id="dFest"></div>
     <div class="me hide" id="dMe"></div>
@@ -431,7 +432,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
     <p class="sm">உங்கள் ஆலய மூலவர் / உற்சவர் புகைப்படங்களைப் பதிவேற்றுங்கள். படம் இல்லாத மாதத்தில் திருநாமச் சின்னம் வரும்.</p>
     <div class="ph" id="phGrid"></div>
 
-    <h3 class="ad-h">நிர்வாகி</h3><p class="sm">இங்கே சேமிக்கும் ஒவ்வொன்றும் உடனே இணையத்தில் சேமிக்கப்படும். சேமித்த 1–5 நிமிடத்தில் மற்றவர்கள் ஆப்பைத் திறக்கும்போது தானாக வரும் – வேறு எதுவும் செய்யத் தேவையில்லை.</p><p class="sm" id="nvStat"></p><div class="row"><button id="lgOut">நிர்வாகி வெளியேறு</button></div><h3 class="ad-h">ஆப் வடிவமைப்பு அப்டேட் (எல்லோருக்கும்)</h3><p class="sm">Claude தரும் புதிய காலண்டர் .html கோப்பை இங்கே தேர்வு செய்து "ஏற்று" அழுத்தினால், எல்லோருடைய ஆப்பும் தானாக மாறும் – புதிய APK தேவையில்லை.</p><input type="file" id="appFile" accept=".html,.htm,text/html"><div class="row" style="margin-top:8px"><button class="pri" id="appUp">ஏற்று</button></div><p class="sm" id="appSt"></p><h3 class="ad-h">📷 விழாப் புகைப்படம் சேர்</h3><p class="sm">படங்கள் தானாகச் சுருக்கப்பட்டு எல்லோருடைய ஆப்பிலும் ஆலயம் பக்கத்தில் வரும்.</p><div class="g2"><div><label for="gDate">தேதி</label><input type="date" id="gDate"></div><div><label for="gCap">தலைப்பு (எ.கா. பௌர்ணமி பூஜை)</label><input id="gCap"></div></div><label for="gFiles">படங்கள் (ஒன்றுக்கு மேல் தேர்வு செய்யலாம்)</label><input type="file" id="gFiles" accept="image/*" multiple><div class="row" style="margin-top:8px"><button class="pri" id="gUp">படங்களை ஏற்று</button></div><p class="sm" id="gSt"></p><div id="galAdm"></div><div class="hide">
+    <h3 class="ad-h">நிர்வாகி</h3><p class="sm">இங்கே சேமிக்கும் ஒவ்வொன்றும் உடனே இணையத்தில் சேமிக்கப்படும். சேமித்த 1–5 நிமிடத்தில் மற்றவர்கள் ஆப்பைத் திறக்கும்போது தானாக வரும் – வேறு எதுவும் செய்யத் தேவையில்லை.</p><p class="sm" id="nvStat"></p><div class="row"><button id="lgOut">நிர்வாகி வெளியேறு</button></div><h3 class="ad-h">ஆப் வடிவமைப்பு அப்டேட் (எல்லோருக்கும்)</h3><p class="sm">Claude தரும் புதிய காலண்டர் .html கோப்பை இங்கே தேர்வு செய்து "ஏற்று" அழுத்தினால், எல்லோருடைய ஆப்பும் தானாக மாறும் – புதிய APK தேவையில்லை.</p><input type="file" id="appFile" accept=".html,.htm,text/html"><div class="row" style="margin-top:8px"><button class="pri" id="appUp">ஏற்று</button></div><p class="sm" id="appSt"></p><h3 class="ad-h">📷 விழாப் புகைப்படம் சேர்</h3><p class="sm">படங்கள் தானாகச் சுருக்கப்பட்டு எல்லோருடைய ஆப்பிலும் ஆலயம் பக்கத்தில் வரும்.</p><div class="g2"><div><label for="gDate">தேதி</label><input type="date" id="gDate"></div><div><label for="gCap">தலைப்பு (எ.கா. பௌர்ணமி பூஜை)</label><input id="gCap"></div></div><label for="gFiles">படங்கள் (ஒன்றுக்கு மேல் தேர்வு செய்யலாம்)</label><input type="file" id="gFiles" accept="image/*" multiple><div class="row" style="margin-top:8px"><button class="pri" id="gUp">படங்களை ஏற்று</button></div><p class="sm" id="gSt"></p><div id="galAdm"></div><h3 class="ad-h">📢 விளம்பரங்கள் (கடை / நிறுவன விளம்பரம்)</h3><p class="sm">விளம்பரப் படத்தை (அகலமான படம் சிறந்தது – 1080 × 540 போல) தேர்வு செய்து ஏற்றினால், எல்லோருடைய ஆப்பிலும் இன்று பக்கத்தில் தானாக வரும். பல விளம்பரங்கள் இருந்தால் ஒன்றன்பின் ஒன்றாக மாறி மாறி வரும். முடிவுத் தேதி கடந்ததும் தானாக நின்றுவிடும்.</p><div class="g2"><div><label for="adNm">கடை / விளம்பரதாரர் பெயர்</label><input id="adNm" placeholder="எ.கா. ஸ்ரீ லஷ்மி ஸ்டோர்ஸ்"></div><div><label for="adPh">தொட்டால் அழைக்க – போன் எண் அல்லது இணைப்பு</label><input id="adPh" inputmode="tel" placeholder="9876543210"></div></div><div class="g2"><div><label for="adFr">தொடக்கத் தேதி</label><input type="date" id="adFr"></div><div><label for="adTo">முடிவுத் தேதி</label><input type="date" id="adTo"></div></div><label for="adFile">விளம்பரப் படம்</label><input type="file" id="adFile" accept="image/*"><div class="row" style="margin-top:8px"><button class="pri" id="adUp">விளம்பரத்தை ஏற்று</button></div><p class="sm" id="adSt"></p><div id="adAdm"></div><div class="hide">
 <h3 class="ad-h">APK / அனைவருக்கும் வெளியிடு</h3>
     <p class="sm">இங்கே நீங்கள் சேர்க்கும் அறிவிப்புகள், கட்டளைதாரர்கள், உபயதாரர்கள், பெருமாள் படங்கள், அமைப்புகள் ஆகியவை உள்நுழையாதவர்களுக்கும் APK-க்கும் தெரிய, மாற்றங்கள் செய்த பிறகு இந்தப் பொத்தானை அழுத்துங்கள். (முன்பதிவுக் கணக்கும் கைபேசி எண்களும் வெளியிடப்படாது.)</p>
     <div class="row"><button class="gold" id="snapPub">அனைவருக்கும் வெளியிடு</button><span class="sm" id="snapAt"></span></div>
@@ -573,6 +574,18 @@ setTimeout(()=>{[renderNg,renderVk,renderMn].forEach(f=>{try{f()}catch(e){}})},0
 
 
 
+
+// ======== விளம்பரங்கள் (நிர்வாகி ஏற்றும் படங்கள்) ========
+let ADV=[],AD_I=0,AD_T=null;
+function adActive(){const t=ymd(new Date());return ADV.filter(a=>(!a.from||a.from<=t)&&(!a.to||a.to>=t))}
+function adHref(a){const p=String(a.ph||"").trim();if(!p)return"";if(/^https?:\/\//i.test(p))return p;const d=p.replace(/\D/g,"").slice(-10);return d.length===10?`https://wa.me/91${d}?text=${encodeURIComponent("வணக்கம், காலண்டர் ஆப்பில் உங்கள் விளம்பரம் பார்த்தேன்.")}`:""}
+async function adShow(){const L=adActive(),el=$("#dAdv");if(!el)return;if(!L.length){el.classList.add("hide");el.innerHTML="";return}
+  AD_I=(AD_I+L.length)%L.length;const a=L[AD_I],h=adHref(a);
+  el.innerHTML=`<div class="adtag">விளம்பரம்</div><a class="adimg" ${h?`href="${h}" target="_blank" rel="noopener"`:""}><img id="adImg" src="${a.thumb||""}" alt="${esc(a.name||"விளம்பரம்")}"></a>${a.name?`<div class="adnm">${esc(a.name)}${h?` <span>· தொடர்புக்குத் தொடவும்</span>`:""}</div>`:""}${L.length>1?`<div class="addots">${L.map((_,i)=>`<i class="${i===AD_I?"on":""}"></i>`).join("")}</div>`:""}`;
+  el.classList.remove("hide");try{const f=await galFull({...a,id:a.id});const im=$("#adImg");if(im&&adActive()[AD_I]===a)im.src=f}catch(e){}}
+function renderAds(){adShow();clearInterval(AD_T);if(adActive().length>1)AD_T=setInterval(()=>{if(document.visibilityState==="visible"&&!$("#v-day")?.classList.contains("hide")){AD_I++;adShow()}},6000);
+  const ad=$("#adAdm");if(ad){const t=ymd(new Date());ad.innerHTML=ADV.map(a=>`<div class="it"><span style="display:flex;gap:8px;align-items:center"><img src="${a.thumb||""}" alt="" style="width:64px;height:36px;object-fit:cover;border-radius:6px"><span>${esc(a.name||"விளம்பரம்")}<br><small>${a.from||""} → ${a.to||"—"}${a.to&&a.to<t?" (முடிந்தது)":""}</small></span></span><button data-addel="${a.id}">நீக்கு</button></div>`).join("")||'<p class="sm">விளம்பரங்கள் இல்லை</p>'}}
+window.adSet=L=>{ADV=L;renderAds()};document.addEventListener("click",e=>{const d=e.target.closest("[data-addel]");if(d&&confirmDel(d))DB.doc("adimg/"+d.dataset.addel).delete().then(()=>toast("விளம்பரம் நீக்கப்பட்டது")).catch(()=>{})});
 // ======== வாழ்க்கை வழிகாட்டி – 10 பிரச்சினைகள் ========
 const LGT=[
  {id:"marriage",ic:"💍",t:"திருமணப் பேச்சு / பெண்–மாப்பிள்ளை பார்க்க",wd:[1,3,4,5],nk:[3,4,9,11,12,14,16,18,20,25,26],hor:[1,5],mg:[7,2,11],
@@ -728,7 +741,7 @@ function gBuild(){const sh=$("#v-guide .sheet");if(!sh||sh.dataset.g)return;sh.d
     const hidden=S.els.every(e=>e.classList.contains("hide"))||(S.h.style.display==="none")||S.h.classList.contains("hide");
     if(!hidden){const gi=GCAT.findIndex(g=>g[1].test(txt));(TG[gi<0?GCAT.length-1:gi]=TG[gi<0?GCAT.length-1:gi]||[]).push(`<button class="gt" data-gs="gs${i}" style="--c:${m[3]}"><span class="gi">${m[1]}</span><span class="gl2">${esc(m[2])}</span></button>`)}});
   tiles=GCAT.map((g,k)=>TG[k]&&TG[k].length?`<div class="gch2">${g[0]}</div><div class="gtg">${TG[k].join("")}${k===0?"":""}</div>`:"").join("");
-  home.innerHTML=`<div class="ghh"><b>📚 வழிகாட்டி</b><small>தேவையானதைத் தொடுங்கள்</small></div>${tiles}<div class="gch2">📤 பகிர்வு</div><div class="gtg"><button class="gt" data-good="1" style="--c:#0d9488"><span class="gi">🗓️</span><span class="gl2">நல்ல நாட்கள் போஸ்டர்</span></button><button class="gt" data-appshare="1" style="--c:#16a34a"><span class="gi">📲</span><span class="gl2">ஆப்பைப் பகிர்</span></button></div>`;sh.prepend(home)}
+  home.innerHTML=`<div class="ghh"><b>📚 வழிகாட்டி</b><small>தேவையானதைத் தொடுங்கள் · பதிப்பு ${typeof APP_VER!=="undefined"?APP_VER:""}</small></div>${tiles}<div class="gch2">📤 பகிர்வு</div><div class="gtg"><button class="gt" data-good="1" style="--c:#0d9488"><span class="gi">🗓️</span><span class="gl2">நல்ல நாட்கள் போஸ்டர்</span></button><button class="gt" data-appshare="1" style="--c:#16a34a"><span class="gi">📲</span><span class="gl2">ஆப்பைப் பகிர்</span></button></div>`;sh.prepend(home)}
 function gNav(id){gBuild();const tgt=id?($("#"+id)?.closest(".gsec")):null;
   $$("#v-guide .gsec").forEach(x=>x.classList.toggle("hide",x!==tgt));$("#gHome")?.classList.toggle("hide",!!tgt);
   if(tgt&&!GSEC_ON){try{history.pushState({gs:1},"")}catch(e){}GSEC_ON=true}if(!tgt)GSEC_ON=false;scrollTo(0,0)}
@@ -1236,11 +1249,11 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-go]"))setTimeou
 let ICO_OPEN="";
 function iconize(r){const g=$("#dIco"),P=$("#dIcoP");if(!g||!P)return;const pw0=$("#dPw");if(pw0&&pw0.parentNode===P)P.after(pw0);srHome();P.innerHTML="";$$(".ico-panel").forEach(e=>{e.classList.remove("ico-panel","hide");delete e.dataset.ico});const T=[];
   const take=(sel,id,ic,lab,badge,cls)=>{const el=typeof sel==="string"?$(sel):sel;if(!el||!el.innerHTML.trim())return;el.classList.add("ico-panel");el.dataset.ico=id;T.push({id,ic,lab,badge,cls})};
+  const nt=$("#dPan .ntc");if(nt)take(nt,"nt","📝","குறிப்பு",NT[r.d]?"✓":"",NT[r.d]?"r":"");
   const ka=$("#dPan .kaw");if(ka){const n=KA.filter(a=>kaEval(a,r).ok).length;take(ka,"ka","✅","காரியங்கள்",`${n}/${KA.length}`,n>=6?"g":"")}
   const lk=$("#dPan .lkc");if(lk)take(lk,"lk","🍀","அதிர்ஷ்டம்",String(luckOf(ME.r,r).n),"g");
   const lg=$("#dPan .lgc");if(lg)take(lg,"lg","🎯","எதற்கு நல்லது",String(LGT.filter(T=>lgEval(T,r).ok).length),"g");
   const pn=$("#dPan .pnc");if(pn){const o=pnInfo(r);take(pn,"pn","💵","பணம்",o.ok?"✓":"✗",o.ok?"g":"r")}
-  const nt=$("#dPan .ntc");if(nt)take(nt,"nt","📝","குறிப்பு",NT[r.d]?"✓":"",NT[r.d]?"r":"");
   const vk=$("#dPan .vkc");if(vk)take(vk,"vk","🪔","விளக்கு",tm(Math.round(r.ss-24),cur).replace(/^[^ ]+ /,""),"");
   const mw=$("#dPan .mnw");if(mw)take(mw,"mn","📿","மந்திரம்","","");
   const gc=$("#dPan .goc");if(gc)take(gc,"go","🛕","இன்று கோயில்","","");
@@ -1544,7 +1557,7 @@ $("#dlgCopy").onclick=async()=>{if(!cardBlob)return;try{const im0=$("#dlgImg"),t
 new MutationObserver(()=>{$("#dlgShare").classList.toggle("hide",!canShareImg())}).observe($("#dlg"),{attributes:true,attributeFilter:["class"]});
 
 // app update notice
-const APP_BUILD="1798105633";const APP_VER="5.3";let UPD=null,UPDF=null;
+const APP_BUILD="1798107451";const APP_VER="5.4";let UPD=null,UPDF=null;
 function installedVer(){const m=location.hash.match(/^#apk-(\d+)-(\d+)$/);return m?m[1]+"."+m[2]:APP_VER}
 function vnum(v){const[a,b]=String(v||"0").split(".").map(x=>parseInt(x)||0);return a*1000+b}
 function latestUpd(){const c=[UPD,UPDF].filter(x=>x&&x.ver);c.sort((a,b)=>vnum(b.ver)-vnum(a.ver));return c[0]||null}
@@ -1680,6 +1693,16 @@ $("#gUp").onclick=async()=>{const fs=[...($("#gFiles").files||[])];if(!fs.length
       await ghPut(GH.r,ref,{img:full},null,"விழாப் படம்");await nvDB.doc("gallery/"+id).set({date,cap,thumb,ref,v:Date.now()});GALC[id]=full;ok++}catch(e){toast("ஒரு படம் ஏற்ற இயலவில்லை: "+(e.message||""))}}
   $("#gUp").disabled=false;st.textContent=`✓ ${ok} படம் ஏற்றப்பட்டது`;$("#gFiles").value="";if(ok)toast("படங்கள் எல்லோருக்கும் அனுப்பப்பட்டன ✓")};
 
+// ---- விளம்பரம் ஏற்றுதல் ----
+setTimeout(()=>{const f=$("#adFr"),t=$("#adTo");if(f&&!f.value)f.value=ymd(new Date());if(t&&!t.value){const d=new Date();d.setMonth(d.getMonth()+1);t.value=ymd(d)}},0);
+document.addEventListener("click",async e=>{if(!e.target.closest("#adUp"))return;const fl=$("#adFile").files[0];if(!fl)return toast("விளம்பரப் படத்தைத் தேர்வு செய்யவும்");if(!NV.pw)return toast("நிர்வாகியாக உள்நுழையவும்");
+  const st=$("#adSt"),b=$("#adUp");b.disabled=true;st.textContent="ஏற்றப்படுகிறது…";
+  try{const full=await imgShrink(fl,1080,.82),thumb=await imgShrink(fl,320,.7),id="ad"+Date.now().toString(36),ref=`ad/${id}.json`;
+    await ghPut(GH.r,ref,{img:full},null,"விளம்பரம்");
+    await nvDB.doc("adimg/"+id).set({name:$("#adNm").value.trim(),ph:$("#adPh").value.trim(),from:$("#adFr").value||ymd(new Date()),to:$("#adTo").value||"",thumb,ref,v:Date.now()});
+    GALC[id]=full;st.textContent="✓ விளம்பரம் ஏற்றப்பட்டது – எல்லோருடைய ஆப்பிலும் சில நிமிடங்களில் வரும்.";toast("விளம்பரம் அனுப்பப்பட்டது ✓");$("#adFile").value="";$("#adNm").value="";$("#adPh").value=""}
+  catch(x){st.textContent="✗ ஏற்ற இயலவில்லை: "+(x.message||"");toast("ஏற்ற இயலவில்லை")}b.disabled=false});
+
 async function saveFile(name,data){if(DL){try{await DL.save({filename:name,data});toast("பதிவிறக்கப்பட்டது");return}catch(e){if(e?.code==="declined")return}}try{await navigator.clipboard.writeText(typeof data==="string"?data:"");toast("பதிவிறக்க இயலவில்லை – உள்ளடக்கம் நகலெடுக்கப்பட்டது")}catch(e){toast("பதிவிறக்க இயலவில்லை")}}
 $("#dlData").onclick=()=>saveFile("temple-data.json",JSON.stringify(snapObj()));
 $("#dlApp").onclick=async()=>{try{const src=await fetch("index.html",{cache:"no-store"}).then(r=>r.text());const js=JSON.stringify(snapObj()).replace(/</g,"\\u003c");saveFile("naduvaneri-perumal-calendar.html",src.replace(/<script type="application\/json" id="SNAP">[\s\S]*?<\/script>/,()=>`<script type="application/json" id="SNAP">${js}<\/script>`))}catch(e){toast("கோப்பை உருவாக்க இயலவில்லை")}};
@@ -1723,6 +1746,7 @@ function rerender(){applyCfg();const v=$$("main>section").find(s=>!s.classList.c
   db.doc("config/app").onSnapshot(s=>{UPD=s.exists?s.data():null;checkUpd();if(!$("#v-admin").classList.contains("hide"))renderUpd()},()=>{});
   db.doc("config/temple").onSnapshot(s=>{cfg={...DEF,...(s.exists?s.data():{})};cfg.rates={...DEF.rates,...(cfg.rates||{})};rerender()},()=>{});
   db.collection("events").onSnapshot(s=>{EV=s.docs.map(d=>({id:d.id,...d.data()}));rerender()},()=>{});
+  db.collection("adimg").onSnapshot(s=>{ADV=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.v||0)-(a.v||0));renderAds()},()=>{});
   db.collection("gallery").onSnapshot(s=>{GAL=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.v||0)-(a.v||0));renderGal()},()=>{});
   db.collection("pour").onSnapshot(s=>{POU={};s.docs.forEach(d=>POU[d.id]=d.data());rerender()},()=>{});
   db.collection("book").onSnapshot(s=>{BK=s.docs.map(d=>({id:d.id,...d.data()}));if(!$("#v-temple").classList.contains("hide"))renderBook()},()=>{});
