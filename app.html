@@ -146,6 +146,13 @@ details.trt>summary{font-weight:800}
 .pc.grc span.gp{display:inline-block!important;font-size:12px;font-weight:800;color:#1e1b4b!important;background:#ede9fe;border-radius:6px;padding:1px 4px;white-space:nowrap}.pc.grc span.gp.v{background:#fee2e2;color:#991b1b!important}.pc.grc span.gp.a{text-decoration:underline dotted}
 .gl{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:8px}.pc.grc .gl span{display:block!important;white-space:normal!important;font-size:12.5px;color:#3f3a63!important}.gl b{color:#5b21b6}.gnote{margin:6px 0 0;font-size:13px;font-weight:700;color:#b45309}
 details.tem{margin-top:8px;background:#fff;border:1px solid #ece7fb;border-left:5px solid #b45309;border-radius:14px;overflow:hidden}details.tem>summary{list-style:none;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;cursor:pointer}details.tem>summary::-webkit-details-marker{display:none}.tn2{flex:1;display:flex;flex-direction:column}.tn2 b{font-size:15.5px;color:#7c2d12}.tn2 small{font-size:12.5px;color:#57534e;line-height:1.4}.tn2 small.tp{color:#166534;margin-top:2px}.tb2{color:#b45309;font-weight:800}details.tem[open] .tb2{transform:rotate(180deg)}.tbd{padding:2px 14px 12px;border-top:1px dashed #fed7aa;background:#fffbf5}.tbd p{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:#292524}.tbd b{color:#9a3412}
+.pc.ptab{padding:12px 12px 8px}.pc.ptab>span{font-size:15px!important;font-weight:800!important;color:#4c1d95!important;margin-bottom:6px}
+.pc.ptab span.pnx{display:inline!important;font-size:11.5px!important;font-weight:700!important;color:#c2410c!important;margin:0!important}.pg-r{display:grid;grid-template-columns:84px 1fr;border-top:1px solid #ede9fe}.pg-r:first-of-type{border-top:0}.pg-k{padding:10px 6px 10px 0;font-weight:800;font-size:13.5px;color:#6d28d9;display:flex;gap:6px;align-items:flex-start}.pg-k i{font-style:normal}
+.pg-v{display:flex;flex-direction:column}.pg-e{padding:8px 4px;border-radius:10px}.pg-e+.pg-e{border-top:1px dashed #e9e5f8}.pg-e.tp{cursor:pointer}.pg-e.op{background:#faf5ff}
+.pg-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.pg-n b{font-size:16px;color:#1e1b4b}.pg-e.nx .pg-n b{font-size:14.5px;color:#4b4370}.pg-n em{font-style:normal;font-size:11.5px;font-weight:700;color:#7c3aed;background:#f3e8ff;border-radius:8px;padding:1px 7px}.pg-n em.nx{color:#9a3412;background:#ffedd5}
+.pg-t{font-size:12.5px;color:#57534e;margin-top:2px;line-height:1.4}.pg-p{margin-top:6px;font-size:13px;line-height:1.5;color:#5a2d00;background:#fff7dc;border-radius:8px;padding:6px 8px}.pg-h{font-size:11px;color:#a8a29e;text-align:right;margin-top:4px}
+.pc.rasi-c{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pc.rasi-c>span{width:100%}
+.avd{margin:10px 18px 4px;border-radius:18px;background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:1.5px solid #fda4af;padding:12px 14px;box-shadow:0 4px 14px rgba(190,18,60,.12)}.avh{font-weight:900;font-size:16px;color:#be123c;margin-bottom:4px}.avr{padding:8px 0;border-top:1px dashed #fecdd3}.avr:first-of-type{border-top:0}.avt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.avt b{font-size:15px;color:#881337}.avt span{font-size:12.5px;font-weight:700;color:#fff;background:#e11d48;border-radius:10px;padding:2px 9px}.avr p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:#4c0519}
 .me-r{border-left:5px solid #e0b000;background:#ffffffb0;border-radius:10px;padding:8px 10px;margin-top:6px}.me-r.good{border-color:#1f8f4e}.me-r.bad{border-color:#d4142e}.me-r.mid{border-color:#e0a800}.me-r p{margin:2px 0 0;font-size:14px}
 .pc.w{grid-column:1/-1}.pc.tap{cursor:pointer}.pc.tap:not(.open)::after{content:"தொட்டால் பலன் ▾";display:block;font-size:11.5px;color:#b07a00;margin-top:4px}.pc.open{border-color:#e0a800;background:#fff7dc}.pc .pl{margin-top:8px;padding-top:8px;border-top:1px dashed #e0c48a;font-size:14px;line-height:1.5;color:#5a2d00}.pc .tl{display:block;white-space:nowrap;overflow:hidden;font-size:13px;color:var(--mut)}
 .times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 18px 14px}
@@ -185,6 +192,7 @@ details.tem{margin-top:8px;background:#fff;border:1px solid #ece7fb;border-left:
       <div class="arch" id="dArch"></div>
     </div>
     <div class="dnav"><button id="pv" aria-label="முந்தைய நாள">‹</button><input type="date" id="dPick" min="2020-01-01" max="2030-12-31" aria-label="தேதி"><button id="nx" aria-label="அடுத்த நாள்">›</button><button id="td">இன்று</button></div>
+    <div class="avd hide" id="dAvoid"></div>
     <div class="tmr hide" id="dTmr"></div>
     <div class="nowb hide" id="dNow"></div>
     <div class="ico-g" id="dIco"></div><div id="dIcoP"></div>
@@ -447,6 +455,23 @@ const PAL_K={"பவம்":"நிலையான, சுப காரியங
 
 
 
+
+
+// ======== தவிர்க்க வேண்டிய நாள் – மேலே எச்சரிக்கை ========
+function renderAvoid(r){const el=$("#dAvoid");if(!el)return;const L=[],m=dayMarks(r);
+  const T={kari:["⚫ கரிநாள்","நாள் முழுவதும்","சுப காரியம், புதிய தொடக்கம், விதைப்பு, பயணம் தொடங்குதல், பணம் கொடுக்கல்–வாங்கல் தவிர்க்கவும். வழக்கமான வேலை, வழிபாடு செய்யலாம்."],
+   asht:["🔸 அஷ்டமி திதி","சூரிய உதய நேரத் திதி","சுப காரியம் தொடங்கத் தவிர்க்கவும். கால பைரவர், துர்கை வழிபாட்டுக்கு உகந்தது."],nav:["🔹 நவமி திதி","சூரிய உதய நேரத் திதி","சுப காரியம் தொடங்கத் தவிர்க்கவும். ஸ்ரீ ராமர், அம்மன் வழிபாட்டுக்கு உகந்தது."]};
+  m.forEach(k=>L.push(T[k]));
+  amySegs(r).filter(x=>(x.k==="M"||x.k==="P")&&x.s<r.ss&&x.e>r.sr).forEach(x=>L.push([x.k==="P"?"🟤 பிரபலாரிஷ்ட யோகம்":"🔴 மரண யோகம்",(x.s<=r.sr+5&&x.e>=r.sr+1435)?"நாள் முழுவதும்":`${tm(Math.round(x.s),cur,1)} – ${tm(Math.round(x.e),cur,1)}`,x.k==="P"?"மரண யோகத்தை விடக் கடுமையானது – எந்தச் சுப காரியமும் புதிய தொடக்கமும் வேண்டாம்; அவசர மருத்துவம் மட்டும் விதிவிலக்கு.":"இந்த நேரத்தில் சுப காரியம், புதிய முயற்சி, வாகனம் / நகை வாங்குதல், நீண்ட பயணம் தவிர்க்கவும். பழைய கடன் அடைத்தல், வழிபாடு செய்யலாம்."]));
+  if(r.f.some(f=>f[0]==="அமாவாசை"))L.push(["🌑 அமாவாசை","நாள் முழுவதும்","சுப காரியங்கள் தவிர்க்கப்படும். முன்னோர் தர்ப்பணம், அன்னதானம் செய்யலாம்."]);
+  if(!L.length){el.classList.add("hide");el.innerHTML="";return}
+  el.innerHTML=`<div class="avh">⚠️ ${relDay(pd(cur))==="இன்று"?"இன்று":relDay(pd(cur))==="நாளை"?"நாளை":pd(cur).getDate()+" "+EMON[pd(cur).getMonth()]+" –"} தவிர்க்க வேண்டியவை</div>${L.map(x=>`<div class="avr"><div class="avt"><b>${x[0]}</b><span>${x[1]}</span></div><p>${x[2]}</p></div>`).join("")}`;el.classList.remove("hide")}
+// ======== பஞ்சாங்க அட்டவணை ========
+function panTable(r,ti,nk,yo,ka){const f=x=>`${tm(x[1],cur,1)} – ${tm(x[2],cur,1)}`;
+  const G=[["திதி","🌙",ti.map(x=>({v:tn(x[0]),sub:pk(x[0]),t:f(x),lab:"திதி"}))],["நட்சத்திரம்","⭐",nk.map(x=>({v:NAK[x[0]],sub:"",t:f(x),lab:"நட்சத்திரம்"}))],
+   ["யோகம்","🔆",yo.filter(x=>x[1]<r.sr+1440).map(x=>({v:YOG[x[0]],sub:"",t:f(x),lab:"யோகம்"}))],["கரணம்","◐",ka.slice(0,3).map(x=>({v:kn(x[0]),sub:"",t:f(x),lab:"கரணம்"}))]];
+  return`<div class="pc w ptab"><span>📜 இன்றைய பஞ்சாங்கம்</span>${G.map(([k,ic,L])=>`<div class="pg-r"><div class="pg-k"><i>${ic}</i>${k}</div><div class="pg-v">${L.map((e,n)=>{const pl=palOf(e.lab,e.v);return`<div class="pg-e${n?" nx":""}${pl?" tp":""}"><div class="pg-n">${n?`<span class="pnx">அடுத்து ›</span>`:""}<b>${e.v}</b>${e.sub?`<em>${e.sub}</em>`:""}</div><div class="pg-t">${e.t}</div>${pl?`<div class="pg-p hide">${esc(pl)}</div>`:""}</div>`}).join("")}</div></div>`).join("")}<div class="pg-h">பெயரைத் தொட்டால் பலன்</div></div>`}
+document.addEventListener("click",e=>{const x=e.target.closest(".pg-e.tp");if(!x)return;const p=x.querySelector(".pg-p");if(p){p.classList.toggle("hide");x.classList.toggle("op",!p.classList.contains("hide"))}});
 // ======== நம் பகுதி பரிகாரத் தலங்கள் ========
 const TEM=[
  {id:"kanja",n:"கஞ்சமலை சித்தேஸ்வரர் கோயில்",pl:"கஞ்சமலை (இளம்பிள்ளை அருகில்)",km:"சுமார் 5–8 கி.மீ",d:"சித்தேஸ்வரர் (சிவன்), மலை மீது முருகன், காளி",
@@ -1001,10 +1026,8 @@ function renderDay(){const r=BY[cur];if(!r)return;const d=pd(cur),w=d.getDay(),h
   const ti=r.ti.filter(x=>x[2]>r.sr&&x[1]<r.sr+1440),nk=r.nk.filter(x=>x[2]>r.sr&&x[1]<r.sr+1440),yo=r.yo.filter(x=>x[2]>r.sr),ka=r.ka.filter(x=>x[2]>r.sr&&x[1]<r.sr+1440);
   const span=x=>`<span class="tl">ஆரம்பம் ${tm(x[1],cur,1)}</span><span class="tl">முடிவு ${tm(x[2],cur,1)}</span>`;
   const mr=r.mr[0][0],ca=(mr+5)%12;
-  $("#dPan").innerHTML=ti.map((x,i)=>`<div class="pc${i?"":""}"><span>${i?"அடுத்து":"திதி"} · ${pk(x[0])}</span><b>${tn(x[0])}</b><i>${span(x)}</i></div>`).join("")+nk.map((x,i)=>`<div class="pc"><span>${i?"அடுத்த நட்சத்திரம்":"நட்சத்திரம்"}</span><b>${NAK[x[0]]}</b><i>${span(x)}</i></div>`).join("")
-   +yo.filter(x=>x[1]<r.sr+1440).map((x,i)=>`<div class="pc"><span>${i?"அடுத்த யோகம்":"யோகம்"}</span><b>${YOG[x[0]]}</b><i>${span(x)}</i></div>`).join("")+amyCard(r)+ka.slice(0,2).map((x,i)=>`<div class="pc"><span>${i?"அடுத்த கரணம்":"கரணம்"}</span><b>${kn(x[0])}</b><i>${span(x)}</i></div>`).join("")
-   +`<div class="pc"><span>சந்திர ராசி</span><b>${RASI[mr]}</b><i>${r.mr.length>1?tm(r.mr[0][1],cur)+" முதல் "+RASI[r.mr[1][0]]:"நாள் முழுவதும்"}</i></div>${c8Card(r,nk,ca)}`+janmaCard(r)+vratCard(r)+markCard(r)+specCard(r)+soolCard(pd(cur).getDay())+dpCard()+adpCard(nk)+kadanCard(r,nk)+kaCard(r)+grahaCard(r);
-  addPalan();renderMe(r,nk);renderNow();renderTmr();renderPw(r);iconize(r);
+  $("#dPan").innerHTML=panTable(r,ti,nk,yo,ka)+`<div class="pc w rasi-c"><span>சந்திர ராசி</span><b>${RASI[mr]}</b><i>${r.mr.length>1?"இன்று "+tm(r.mr[0][1],cur).replace(/^இன்று /,"")+" வரை · பின் "+RASI[r.mr[1][0]]:"நாள் முழுவதும்"}</i></div>`+amyCard(r)+`${c8Card(r,nk,ca)}`+janmaCard(r)+vratCard(r)+specCard(r)+soolCard(pd(cur).getDay())+dpCard()+adpCard(nk)+kadanCard(r,nk)+kaCard(r)+grahaCard(r);
+  addPalan();renderMe(r,nk);renderNow();renderTmr();renderPw(r);iconize(r);renderAvoid(r);
   $("#dSun").innerHTML=`<div>சூரிய உதயம் <b>${tm(r.sr,cur)}</b></div><div>அஸ்தமனம் <b>${tm(r.ss,cur)}</b></div>`;
   $("#dTimes").innerHTML=`<div>ராகு காலம்<b>${tm(r.rk[0],cur)} – ${tm(r.rk[1],cur).split(" ").pop()}</b></div><div>எமகண்டம்<b>${tm(r.yg[0],cur)} – ${tm(r.yg[1],cur).split(" ").pop()}</b></div><div>குளிகை<b>${tm(r.kg[0],cur)} – ${tm(r.kg[1],cur).split(" ").pop()}</b></div>`;
   const nl=nalla(r),nw=nowMin();
@@ -1208,7 +1231,7 @@ $("#dlgCopy").onclick=async()=>{if(!cardBlob)return;try{const im0=$("#dlgImg"),t
 new MutationObserver(()=>{$("#dlgShare").classList.toggle("hide",!canShareImg())}).observe($("#dlg"),{attributes:true,attributeFilter:["class"]});
 
 // app update notice
-const APP_BUILD="1798079104";const APP_VER="5.3";let UPD=null,UPDF=null;
+const APP_BUILD="1798082980";const APP_VER="5.3";let UPD=null,UPDF=null;
 function installedVer(){const m=location.hash.match(/^#apk-(\d+)-(\d+)$/);return m?m[1]+"."+m[2]:APP_VER}
 function vnum(v){const[a,b]=String(v||"0").split(".").map(x=>parseInt(x)||0);return a*1000+b}
 function latestUpd(){const c=[UPD,UPDF].filter(x=>x&&x.ver);c.sort((a,b)=>vnum(b.ver)-vnum(a.ver));return c[0]||null}
