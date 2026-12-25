@@ -259,6 +259,7 @@ small.pdt{display:block;margin:0 2px 6px;font-size:12.5px;font-weight:700;color:
 .gsec>h2:first-of-type,.gsec>h3:first-of-type{display:none}
 .adw{position:relative;margin:10px 18px 2px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(76,29,149,.14);border:1px solid #ede9fe}.adw .adimg{display:block}.adw img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;background:#f5f3ff}.adtag{position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px}.adnm{padding:7px 12px;font-weight:800;font-size:14px;color:#3b0764}.adnm span{font-weight:600;font-size:12px;color:#16a34a}.addots{position:absolute;bottom:40px;right:10px;display:flex;gap:4px}.addots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6)}.addots i.on{background:#fff}
 .sayb{display:flex;gap:12px;align-items:center;width:calc(100% - 36px);margin:10px 18px 0;padding:10px 14px;border:0;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(110deg,#0f766e,#0891b2 55%,#6366f1);box-shadow:0 6px 16px rgba(8,145,178,.3);min-height:0}.sayh{position:relative;margin:8px 18px 0;padding:12px 14px;border-radius:16px;background:#ecfeff;border:1px solid #a5f3fc;color:#164e63;font-size:13.5px}.sayh>b{display:block;padding-right:36px}.sayh ol{margin:8px 0 4px;padding-left:20px}.sayh li{margin:4px 0}.sayx{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:0;background:#cffafe;color:#155e75}
+.saysh{display:block;width:calc(100% - 36px);margin:8px 18px 0;padding:9px 12px;border-radius:14px;border:1px dashed #0891b2;background:#ecfeff;color:#155e75;font-weight:700;font-size:13.5px;min-height:0}
 .sayb .si{font-size:28px;flex:none;width:38px;text-align:center}.sayb b{display:block;font-size:15.5px}.sayb small{display:block;font-size:12px;opacity:.9}.sayb.on{background:linear-gradient(110deg,#be123c,#e11d48 60%,#f97316);animation:sayP 1.4s ease-in-out infinite}@keyframes sayP{50%{box-shadow:0 0 0 6px rgba(225,29,72,.25)}}
 .adpromo{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:2px dashed #f59e0b;border-radius:18px;background:linear-gradient(135deg,#fff7ed,#fef3c7);color:#7c2d12;min-height:0}.adpromo>span{display:block;min-width:0}.adpromo>span:first-child{font-size:30px;flex:none;width:40px;text-align:center}.adpromo>span:last-child{flex:1}.adpromo b{display:block;font-size:15px}.adpromo small{display:block;font-size:12.5px;color:#9a3412;font-weight:600;margin-top:2px}.adw:has(.adpromo){border:0;box-shadow:none;background:none}
 .adask{display:block;width:100%;border:0;border-top:1px solid #f3e8ff;border-radius:0;background:#faf5ff;color:#7c3aed;font-size:12.5px;font-weight:700;padding:6px 12px;min-height:0;text-align:right}
@@ -361,7 +362,7 @@ i.msc{display:inline-block;font-style:normal;font-size:9.5px;font-weight:900;lin
     <div class="dnav"><button id="pv" aria-label="முந்தைய நாள">‹</button><input type="date" id="dPick" min="2020-01-01" max="2030-12-31" aria-label="தேதி"><button id="nx" aria-label="அடுத்த நாள்">›</button><button id="td">இன்று</button></div>
     <div class="avd hide" id="dAvoid"></div>
     <div class="krday" id="dKural"></div>
-    <button class="sayb" id="sayB" type="button"><span class="si">🔊</span><span><b>இன்றைய பஞ்சாங்கம் கேளுங்கள்</b><small>தமிழில் படித்துச் சொல்லும்</small></span></button><div class="sayh hide" id="sayH"></div>
+    <button class="sayb" id="sayB" type="button"><span class="si">🔊</span><span><b>இன்றைய பஞ்சாங்கம் கேளுங்கள்</b><small>தமிழில் படித்துச் சொல்லும்</small></span></button><button class="saysh" id="saySh" type="button">📤 குரலைப் பகிர – பஞ்சாங்கம் / நிகழ்ச்சி அறிவிப்பு (ஆடியோ)</button><div class="sayh hide" id="sayH"></div>
     <div class="tmr hide" id="dTmr"></div>
     <div class="nowb hide" id="dNow"></div>
     <a class="rsb hide" id="dRs" target="_blank" rel="noopener"></a><div class="adw hide" id="dAdv"></div><div class="ico-g" id="dIco"></div><div id="dIcoP"></div>
@@ -805,10 +806,11 @@ function sayText(r){const d=pd(r.d),isT=r.d===ymd(new Date()),L=[];
   if(ME.n>=0){try{const q=dayQ(r),mid=(r.sr+r.ss)/2,n=(r.nk.find(x=>x[1]<=mid&&x[2]>mid)||r.nk[0])[0],t=TARA[((n-ME.n+27)%27)%9];
     L.push("உங்கள் நட்சத்திரம் "+NAK[ME.n]+". "+(/தாரை$/.test(t[0])?t[0]:t[0]+" தாரை")+". "+(q.c8?"சந்திராஷ்டமம், கவனமாக இருங்கள்.":q.good?"இன்று உங்களுக்கு நல்ல நாள்.":"இன்று சாதாரண நாள்."))}catch(e){}
     if(typeof sayJo==="function"){try{const x=sayJo(r);if(x)L.push(x)}catch(e){}}}
+  try{const u=sayUpcoming(r.d,3);if(u)L.push(u)}catch(e){}
   try{const k=krOf(r.d);L.push((isT?"இன்றைய ":"")+"திருக்குறள், "+k[0]+"-வது குறள். "+k[1]+" "+k[2]+". பொருள்: "+k[4])}catch(e){}
   try{const x=rsOn(r.d);if(x)L.push("இன்றைய பஞ்சாங்கம் வழங்குவோர்: "+x.n+(x.l?", "+x.l:"")+".")}catch(e){}
   try{const a=sayAdText();if(a)L.push(a)}catch(e){}
-  return L.join("\n").replace(/[★☆•·|]/g," ").replace(/ – /g," முதல் ").replace(/[“”"]/g,"").replace(/\.{2,}/g,".")}
+  return L.join("\n").replace(/[★☆•·|]/g," ").replace(/ – /g," முதல் ").replace(/[“”"]/g,"").replace(/\.{2,}/g,".").replace(/(\d{1,2})[.:](\d{2})\s*மணி/g,(x,h,m)=>h+" மணி"+(+m?" "+(+m)+" நிமிடம்":""))}
 function sayAdText(){let t=String(cfg.sayAd||"").trim();if(t==="-")return"";if(!t){const ph=String(cfg.phone||"").replace(/\D/g,"").slice(-10);t=typeof sayJo==="function"?"ஜாதகம், திருமணப் பொருத்தம், எண் கணிதம் பார்க்க "+cfg.name+"-ஐ"+(ph?" "+ph+" என்ற எண்ணில்":"")+" அழையுங்கள். நன்றி.":cfg.name+". அனைவரும் வருக, இறையருள் பெறுக. நன்றி."}return t.replace(/\d[\d\s-]{8,}\d/g,m=>m.replace(/\D/g,"").split("").join(" "))}
 function sayParts(t){const out=[];t.split(/\n+|(?<=\.)\s+/).forEach(x=>{x=x.trim();if(!x)return;while(x.length>180){let k=x.lastIndexOf(",",180);if(k<60)k=x.lastIndexOf(" ",180);if(k<60)k=180;out.push(x.slice(0,k+1));x=x.slice(k+1).trim()}if(x)out.push(x)});return out}
 function sayBtn(on){SAYING=on;const b=$("#sayB");if(!b)return;b.classList.toggle("on",on);b.querySelector("b").textContent=on?"நிறுத்த தொடவும்":"இன்றைய பஞ்சாங்கம் கேளுங்கள்";b.querySelector(".si").textContent=on?"⏹️":"🔊"}
@@ -830,6 +832,32 @@ async function sayGo(){if(SAYING)return sayStop();const r=BY[cur];if(!r)return;s
     SAYDG.tts=v?"குரல் உள்ளது, ஆனால் பேசவில்லை":"தமிழ்க் குரல் இல்லை";if(await sayTTS(P,v))return}
   try{if(navigator.onLine!==false&&await sayNet(P))return}catch(e){}
   sayStop();sayHelp()}
+
+function sayDayName(base,d){const k=Math.round((pd(d)-pd(base))/864e5),x=pd(d);return(k===1?"நாளை, ":k===2?"நாளை மறுநாள், ":x.getDate()+" "+EMON[x.getMonth()]+", ")+WK[x.getDay()]}
+function sayUpcoming(base,n,withFest){const out=[];for(let k=1;k<=n;k++){const x=pd(base);x.setDate(x.getDate()+k);const d=ymd(x),r=BY[d];if(!r)continue;const it=[];
+    try{evOn(d).forEach(e=>it.push(e.t+(e.tm?", "+e.tm:"")))}catch(e){}
+    if(withFest!==false&&k<=2)(r.f||[]).forEach(f=>{if(!it.some(t=>t.indexOf(f[0])>=0)&&!(/பௌர்ணமி/.test(f[0])&&it.some(t=>/பௌர்ணமி/.test(t))))it.push(f[0])});
+    if(it.length)out.push(sayDayName(base,d)+": "+it.join(", ")+".")}
+  return out.length?"வரும் நாட்களில்: "+out.join(" "):""}
+function sayAnnText(r){const L=[cfg.name+"."],isT=r.d===ymd(new Date());
+  try{const ev=evOn(r.d);if(ev.length)L.push((isT?"இன்று":sayDayName(ymd(new Date()),r.d))+" ஆலயத்தில்: "+ev.map(e=>e.t+(e.tm?", "+e.tm:"")+(e.x?". "+e.x:"")).join(". ")+".")}catch(e){}
+  try{for(let k=1;k<=7;k++){const x=pd(r.d);x.setDate(x.getDate()+k);const d=ymd(x);const ev=evOn(d);if(ev.length)L.push(sayDayName(r.d,d)+" அன்று: "+ev.map(e=>e.t+(e.tm?", "+e.tm:"")+(e.x?". "+e.x:"")).join(". ")+".")}}catch(e){}
+  if(L.length===1)L.push("இந்த வாரம் சிறப்பு நிகழ்ச்சிகள் எதுவும் பதிவு செய்யப்படவில்லை.");
+  try{const a=sayAdText();if(a)L.push(a.split(cfg.name+". ").join(""))}catch(e){}
+  return L.join("\n").replace(/[★☆•·|]/g," ").replace(/[“”"]/g,"").replace(/\.{2,}/g,".").replace(/(\d{1,2})[.:](\d{2})\s*மணி/g,(x,h,m)=>h+" மணி"+(+m?" "+(+m)+" நிமிடம்":"")).replace(/\d[\d\s-]{8,}\d/g,m=>m.replace(/\D/g,"").split("").join(" "))}
+const TTSU=[q=>"https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ta&q="+encodeURIComponent(q),q=>"https://translate.google.com/translate_tts?ie=UTF-8&tl=ta&client=tw-ob&q="+encodeURIComponent(q)];
+async function ttsBlob(P,prog){let lastErr="";for(const U of TTSU){try{const bufs=[];for(let i=0;i<P.length;i++){prog&&prog(i,P.length);const rs=await fetch(U(P[i]),{referrerPolicy:"no-referrer",credentials:"omit"});if(!rs.ok)throw new Error("HTTP "+rs.status);const b=await rs.arrayBuffer();if(b.byteLength<200)throw new Error("காலி");bufs.push(b)}return new Blob(bufs,{type:"audio/mpeg"})}catch(e){lastErr=(e&&e.message)||String(e)}}throw new Error(lastErr||"?")}
+let SHB=null,SHN="";
+function sayShPanel(){const h=$("#sayH");h.innerHTML=`<button class="sayx" aria-label="மூடு">✕</button><b>📤 குரலைப் பகிர</b><p class="sm" style="margin:6px 0">எதைப் பகிர வேண்டும்?</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="pri" data-shk="p">📅 ${cur===ymd(new Date())?"இன்றைய":fmtD(cur)} பஞ்சாங்கம்</button><button class="gold" data-shk="a">📢 ஆலய / நிலைய நிகழ்ச்சி அறிவிப்பு</button></div><div id="shOut"></div>`;h.classList.remove("hide");h.querySelector(".sayx").onclick=()=>h.classList.add("hide");h.scrollIntoView({behavior:"smooth",block:"nearest"})}
+async function sayShMake(kind){const r=BY[cur];if(!r)return;const o=$("#shOut"),txt=kind==="a"?sayAnnText(r):sayText(r),P=sayParts(txt);SHN=(kind==="a"?"arivippu-":"panchangam-")+cur+".mp3";
+  o.innerHTML=`<p class="sm" id="shPr">🔄 ஆடியோ தயாராகிறது…</p>`;
+  try{if(navigator.onLine===false)throw new Error("இணையம் இல்லை");SHB=await ttsBlob(P,(i,n)=>{const e=$("#shPr");if(e)e.textContent=`🔄 ஆடியோ தயாராகிறது… ${Math.round(i/n*100)}%`});
+    const u=URL.createObjectURL(SHB);o.innerHTML=`<audio controls src="${u}" style="width:100%;margin-top:8px"></audio><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="pri" id="shGo">📲 WhatsApp / பகிர</button><button id="shDl">⬇️ பதிவிறக்கு</button></div><p class="sm">பகிர முடியவில்லை என்றால் "பதிவிறக்கு" அழுத்தி, WhatsApp-ல் 📎 → Audio / Document மூலம் அனுப்பவும்.</p>`;
+    $("#shGo").onclick=async()=>{const f=new File([SHB],SHN,{type:"audio/mpeg"});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:cfg.name});return}}catch(e){if(e&&e.name==="AbortError")return}toast("இந்த ஆப்பில் நேரடிப் பகிர்வு இல்லை – பதிவிறக்கு அழுத்தவும்",4000)};
+    $("#shDl").onclick=()=>{try{const u2=URL.createObjectURL(SHB),a=document.createElement("a");a.href=u2;a.download=SHN;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u2),60000);toast("பதிவிறக்கம் தொடங்கியது – Downloads-ல் பாருங்கள்",4000)}catch(e){toast("பதிவிறக்க இயலவில்லை")}}}
+  catch(e){o.innerHTML=`<p class="sm" style="color:#9f1239;margin-top:8px">⚠ ஆடியோ கோப்பு உருவாக்க முடியவில்லை (${esc(String(e.message||e))}).</p><button class="pri" id="shTx" style="width:100%">💬 எழுத்தாக WhatsApp-ல் பகிர</button>`;
+    $("#shTx").onclick=()=>window.open(wa("",txt+"\n\n— "+cfg.name),"_blank")}}
+document.addEventListener("click",e=>{if(e.target.closest("#saySh"))sayShPanel();const k=e.target.closest("[data-shk]");if(k)sayShMake(k.dataset.shk)});
 function sayHelp(){const h=$("#sayH");h.innerHTML=`<button class="sayx" aria-label="மூடு">✕</button><b>🔇 இந்த போனில் தமிழ்க் குரல் கிடைக்கவில்லை</b><ol><li>போன் <b>Settings</b> திறக்கவும் → தேடலில் <b>"Text-to-speech"</b> என்று தட்டச்சு செய்யவும்.</li><li><b>Preferred engine</b> → <b>Speech Services by Google</b> தேர்வு செய்யவும்.</li><li>அதன் ⚙ → <b>Install voice data</b> → <b>தமிழ் (இந்தியா)</b> → பதிவிறக்கவும்.</li><li>ஆப்பை மூடித் திறந்து மீண்டும் 🔊 தொடவும்.</li></ol><p class="sm">தமிழ்க் குரல் நிறுவியபின் இணையம் இல்லாமலும் படிக்கும்.</p><button class="pri" id="sayGT" style="width:100%;margin-top:6px">🌐 Google Translate-ல் திறந்து கேட்க</button><p class="sm" style="margin-top:4px">அங்கே தமிழ்ப் பகுதியில் உள்ள 🔊 ஒலிக் குறியைத் தொடுங்கள்.</p><p class="sm" style="opacity:.75;margin-top:6px">சோதனைத் தகவல் – போன் குரல்: ${esc(SAYDG.tts||"-")} · இணையக் குரல்: ${esc(SAYDG.net||"-")}</p>`;
   h.querySelector("#sayGT").onclick=()=>{const r=BY[cur];if(!r)return;const t=sayText(r).slice(0,4500);window.open("https://translate.google.com/?sl=ta&tl=en&op=translate&text="+encodeURIComponent(t),"_blank")};h.classList.remove("hide");h.querySelector(".sayx").onclick=()=>h.classList.add("hide")}
 document.addEventListener("click",e=>{if(e.target.closest("#sayB"))sayGo()});
@@ -2322,7 +2350,7 @@ $("#dlgCopy").onclick=async()=>{if(!cardBlob)return;try{const im0=$("#dlgImg"),t
 new MutationObserver(()=>{$("#dlgShare").classList.toggle("hide",!canShareImg())}).observe($("#dlg"),{attributes:true,attributeFilter:["class"]});
 
 // app update notice
-const APP_BUILD="1798190711";const APP_VER="7.8";let UPD=null,UPDF=null;
+const APP_BUILD="1798191493";const APP_VER="7.9";let UPD=null,UPDF=null;
 function installedVer(){const m=location.hash.match(/^#apk-(\d+)-(\d+)$/);return m?m[1]+"."+m[2]:APP_VER}
 function vnum(v){const[a,b]=String(v||"0").split(".").map(x=>parseInt(x)||0);return a*1000+b}
 function latestUpd(){const c=[UPD,UPDF].filter(x=>x&&x.ver);c.sort((a,b)=>vnum(b.ver)-vnum(a.ver));return c[0]||null}
