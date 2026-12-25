@@ -1,0 +1,44 @@
+name: kural
+on:
+  push:
+    paths: ["tts/req/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kural
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install gTTS
+      - name: குரல் கோப்பு உருவாக்கு
+        run: |
+          python3 - <<'PY'
+          import json, glob, os, time, re
+          from gtts import gTTS
+          os.makedirs("tts", exist_ok=True)
+          for f in sorted(glob.glob("tts/req/*.json")):
+              try:
+                  q = json.load(open(f, encoding="utf-8"))
+                  n = re.sub(r"[^\w\-.]", "", q.get("n", "kural.mp3")) or "kural.mp3"
+                  if not n.endswith(".mp3"): n += ".mp3"
+                  gTTS(q.get("t", "")[:8000], lang="ta").save("tts/" + n)
+              except Exception as e:
+                  open("tts/" + os.path.basename(f)[:-5] + ".err", "w").write(str(e))
+              os.remove(f)
+          old = (time.time() - 3 * 86400) * 1000
+          for f in glob.glob("tts/*.mp3") + glob.glob("tts/*.err"):
+              m = re.search(r"(\d{13})", f)
+              if m and int(m.group(1)) < old: os.remove(f)
+          PY
+      - name: சேமி
+        run: |
+          git config user.name "kural-bot"
+          git config user.email "kural-bot@users.noreply.github.com"
+          git add -A tts
+          git commit -m "குரல் கோப்பு" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done
+          
