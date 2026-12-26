@@ -1,3 +1,4 @@
+# kural2 v2 (முழு வீடியோ + ஸ்டேட்டஸ் பகுதிகள்)
 name: kural2
 on:
   push:
@@ -35,8 +36,9 @@ jobs:
                       open("/tmp/bg.jpg", "wb").write(base64.b64decode(q["img"]))
                       vf = "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=0x1e1b4b,format=yuv420p"
                       common = ["-c:v","libx264","-preset","veryfast","-crf","28","-tune","stillimage","-r","10","-g","10","-vf",vf,"-c:a","aac","-b:a","96k","-movflags","+faststart"]
+                      subprocess.run(["ffmpeg","-y","-loop","1","-i","/tmp/bg.jpg","-i","tts/"+base+".mp3"]+common+["-shortest","tts/"+base+".mp4"], check=True)
+                      man["full"] = base + ".mp4"
                       if d <= 59:
-                          subprocess.run(["ffmpeg","-y","-loop","1","-i","/tmp/bg.jpg","-i","tts/"+base+".mp3"]+common+["-shortest","tts/"+base+".mp4"], check=True)
                           man["mp4"] = [base + ".mp4"]
                       else:
                           n = int(d // 58) + 1; seg = d / n
