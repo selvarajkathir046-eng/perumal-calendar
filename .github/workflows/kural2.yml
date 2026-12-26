@@ -1,0 +1,62 @@
+name: kural2
+on:
+  push:
+    paths: ["tts/req2/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kural2
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install gTTS
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: குரல் + வீடியோ உருவாக்கு
+        run: |
+          python3 - <<'PY'
+          import json, glob, os, time, re, base64, subprocess
+          from gtts import gTTS
+          os.makedirs("tts", exist_ok=True)
+          def dur(p):
+              try: return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",p]).decode().strip())
+              except Exception: return 0.0
+          for f in sorted(glob.glob("tts/req2/*.json")):
+              base = re.sub(r"[^\w\-]", "", os.path.basename(f)[:-5]) or "kural"
+              man = {"mp3": base + ".mp3", "mp4": [], "dur": 0}
+              try:
+                  q = json.load(open(f, encoding="utf-8"))
+                  gTTS(q.get("t", "")[:9000], lang="ta").save("tts/" + base + ".mp3")
+                  d = dur("tts/" + base + ".mp3"); man["dur"] = round(d, 1)
+                  if q.get("img"):
+                      open("/tmp/bg.jpg", "wb").write(base64.b64decode(q["img"]))
+                      vf = "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=0x1e1b4b,format=yuv420p"
+                      common = ["-c:v","libx264","-preset","veryfast","-crf","28","-tune","stillimage","-r","10","-g","10","-vf",vf,"-c:a","aac","-b:a","96k","-movflags","+faststart"]
+                      if d <= 59:
+                          subprocess.run(["ffmpeg","-y","-loop","1","-i","/tmp/bg.jpg","-i","tts/"+base+".mp3"]+common+["-shortest","tts/"+base+".mp4"], check=True)
+                          man["mp4"] = [base + ".mp4"]
+                      else:
+                          n = int(d // 58) + 1; seg = d / n
+                          for k in range(n):
+                              out = f"tts/{base}-{k+1}.mp4"
+                              subprocess.run(["ffmpeg","-y","-loop","1","-i","/tmp/bg.jpg","-ss",str(k*seg),"-t",str(seg+0.3),"-i","tts/"+base+".mp3"]+common+["-shortest",out], check=True)
+                              man["mp4"].append(os.path.basename(out))
+              except Exception as e:
+                  man["err"] = str(e)[:300]
+              json.dump(man, open("tts/" + base + ".json", "w"), ensure_ascii=False)
+              os.remove(f)
+          old = (time.time() - 3 * 86400) * 1000
+          for f in glob.glob("tts/*.*"):
+              m = re.search(r"(\d{13})", f)
+              if m and int(m.group(1)) < old: os.remove(f)
+          PY
+      - name: சேமி
+        run: |
+          git config user.name "kural-bot"
+          git config user.email "kural-bot@users.noreply.github.com"
+          git add -A tts
+          git commit -m "குரல் / வீடியோ" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done
