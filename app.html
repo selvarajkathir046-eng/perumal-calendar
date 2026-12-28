@@ -2957,12 +2957,12 @@ $("#vmImg").onclick=()=>showCard(drawVrat($("#vmSel").value));$("#vyImg").onclic
 // share image
 async function loadFonts(){try{await Promise.race([Promise.all([600,700,800].map(w=>document.fonts.load(`${w} 40px "Noto Sans Tamil"`,"தமிழ் பெருமாள் 123"))),new Promise(r=>setTimeout(r,5000))])}catch(e){}}
 function wrap(c,t,w){const out=[];String(t).split("\n").forEach(p=>{let l="";p.split(" ").forEach(x=>{const s=l?l+" "+x:x;if(c.measureText(s).width>w&&l){out.push(l);l=x}else l=s});out.push(l)});return out}
-function T(c,t,x,y,size,col,w,wt=700,max=3,al="center",lh=1.3){c.font=`${wt} ${size}px "Noto Sans Tamil",sans-serif`;c.fillStyle=col;c.textAlign=al;let ls=wrap(c,t,w);if(ls.length>max){ls=ls.slice(0,max);ls[max-1]+="…"}ls.forEach((l,i)=>c.fillText(l,x,y+i*size*lh));return y+ls.length*size*lh}
+function T(c,t,x,y,size,col,w,wt=700,max=3,al="center",lh=1.3){c.font=`${wt} ${size}px "Noto Sans Tamil",sans-serif`;c.fillStyle=col;c.textAlign=al;let ls=wrap(c,t,w);if(ls.length>max){ls=ls.slice(0,max);ls[max-1]+="…"}ls.forEach((l,i)=>c.measureText(l).width>w?c.fillText(l,x,y+i*size*lh,w):c.fillText(l,x,y+i*size*lh));return y+ls.length*size*lh}
 function imgFromSvg(svg){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace('width="100%" height="100%"','width="300" height="340" xmlns="http://www.w3.org/2000/svg"'))})}
 function footH(c,extra,phone){const m=(t,sz,wt,max)=>{c.font=`${wt} ${sz}px "Noto Sans Tamil",sans-serif`;return Math.min(max,wrap(c,t,940).length)*sz*1.3};let h=m(cfg.name,32,800,2)+10;if(extra)h+=m(extra,27,700,2)+10;h+=m(cfg.trust,25,600,3)+10;if(phone&&cfg.phone)h+=26*1.3;return h}
 function drawFoot(c,y,extra,phone){y=T(c,cfg.name,540,y,32,"#ffcf4d",940,800,2,"center",1.3)+10;if(extra)y=T(c,extra,540,y,27,"#ffffff",940,700,2,"center",1.3)+10;y=T(c,cfg.trust,540,y,25,"#e6ecff",940,600,3,"center",1.3)+10;if(phone&&cfg.phone)y=T(c,"தொடர்புக்கு: "+cfg.phone,540,y,26,"#ffffff",900,700,1,"center",1.3);return y}
 function rrect(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
-function FT(c,t,x,y,size,min,w,col,wt=700,al="left"){let f=size;c.textAlign=al;do{c.font=`${wt} ${f}px "Noto Sans Tamil",sans-serif`;if(c.measureText(t).width<=w)break;f-=1}while(f>min);c.fillStyle=col;c.fillText(t,x,y);return f}
+function FT(c,t,x,y,size,min,w,col,wt=700,al="left"){let f=size;c.textAlign=al;do{c.font=`${wt} ${f}px "Noto Sans Tamil",sans-serif`;if(c.measureText(t).width<=w)break;f-=1}while(f>min);c.fillStyle=col;if(c.measureText(t).width>w)c.fillText(t,x,y,w);else c.fillText(t,x,y);return f}
 function box(c,x,y,w,h,band,bg,label,name,lines){rrect(c,x,y,w,h,18);c.fillStyle=bg;c.fill();c.save();rrect(c,x,y,w,h,18);c.clip();c.fillStyle=band;c.fillRect(x,y,w,40);c.restore();
   FT(c,label,x+16,y+29,22,14,w-32,"#ffffff",700);FT(c,name,x+16,y+82,34,18,w-32,"#1b1640",800);(lines||[]).forEach((l,k)=>FT(c,l,x+16,y+116+k*30,22,13,w-32,"#4a4566",500))}
 async function drawCard(){const r=BY[cur],d=pd(cur);await loadFonts();const cv=$("#cv"),c=cv.getContext("2d");
@@ -3010,7 +3010,7 @@ $("#dlgCopy").onclick=async()=>{if(!cardBlob)return;try{const im0=$("#dlgImg"),t
 new MutationObserver(()=>{$("#dlgShare").classList.toggle("hide",!canShareImg())}).observe($("#dlg"),{attributes:true,attributeFilter:["class"]});
 
 // app update notice
-const APP_BUILD="1798455631";const APP_VER = "10.3";let UPD=null,UPDF=null;
+const APP_BUILD="1798456119";const APP_VER = "10.4";let UPD=null,UPDF=null;
 function installedVer(){const m=location.hash.match(/^#apk-(\d+)-(\d+)$/);return m?m[1]+"."+m[2]:APP_VER}
 function vnum(v){const[a,b]=String(v||"0").split(".").map(x=>parseInt(x)||0);return a*1000+b}
 function latestUpd(){const c=[UPD,UPDF].filter(x=>x&&x.ver);c.sort((a,b)=>vnum(b.ver)-vnum(a.ver));return c[0]||null}
